@@ -2,27 +2,23 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Install system dependencies
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-    build-essential \
-    git \
-    && rm -rf /var/lib/apt/lists/*
+    apt-get install -y --no-install-recommends build-essential && \
+    rm -rf /var/lib/apt/lists/*
 
-# Copy requirements and install Python dependencies
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
 COPY src/ ./src/
 
-# Create temp directory for file uploads
-RUN mkdir temp
+ENV PYTHONPATH=/app/src \
+    PYTHONUNBUFFERED=1 \
+    HF_HOME=/models \
+    MILVUS_LITE_DB=/data/milvus_lite.db
 
-ENV PYTHONPATH=/app/src:$PYTHONPATH
+# Milvus Lite file and model weights live in volumes, not in the image.
+VOLUME ["/data", "/models"]
 
-# Expose port
 EXPOSE 8001
 
-# Run the FastAPI application
-CMD ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8001", "--reload"]
+CMD ["uvicorn", "main:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "8001"]

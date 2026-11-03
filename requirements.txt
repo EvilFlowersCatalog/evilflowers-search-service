@@ -1,9 +1,8 @@
-python-dotenv
-watchfiles
+python-dotenv>=1.0
 
 # API
-fastapi
-uvicorn
+fastapi>=0.115
+uvicorn>=0.30
 python-multipart
 httpx
 
@@ -11,9 +10,8 @@ httpx
 numpy
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch
-sentence_transformers
-pymilvus>=2.4.2
-pymilvus[milvus_lite]
+sentence-transformers>=3.0
+pymilvus[milvus_lite]>=2.5,<2.6
 
 # elastic
 elasticsearch>=8.0.0,<9.0.0

@@ -26,7 +26,12 @@ def get_elastic_service() -> ElasticService:
 async def lifespan(app: FastAPI):
     semantic = get_semantic_service()
     es = get_elastic_service()
-    await es.ensure_index()
+    try:
+        await es.ensure_index()
+    except Exception:
+        # Semantic search works without Elasticsearch; keyword search reports
+        # the outage per request instead of keeping the service down.
+        logger.exception("Elasticsearch is unavailable; keyword search will fail until it is back")
     yield
     semantic.milvus_manager.close()
     await es.close()

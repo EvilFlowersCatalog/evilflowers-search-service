@@ -5,14 +5,12 @@ load_dotenv()
 
 class Config:
     # Milvus Vector Database
-    MILVUS_HOST = os.getenv('MILVUS_HOST', 'localhost')
+    # Milvus Lite (a local file) unless MILVUS_HOST names a Milvus server.
+    MILVUS_LITE_DB = os.getenv('MILVUS_LITE_DB', '/data/milvus_lite.db')
+    MILVUS_HOST = os.getenv('MILVUS_HOST')
     MILVUS_PORT = int(os.getenv('MILVUS_PORT', '19530'))
     MILVUS_COLLECTION_NAME = os.getenv('MILVUS_COLLECTION_NAME', 'document_embeddings')
-
-    MILVUS_HOST = os.getenv('MILVUS_HOST')
-    MILVUS_PORT = int(os.getenv('MILVUS_PORT'))
-    MILVUS_COLLECTION_NAME = os.getenv('MILVUS_COLLECTION_NAME')
-    MILVUS_MAX_TEXT_LENGTH = int(os.getenv('MILVUS_MAX_TEXT_LENGTH'))
+    MILVUS_MAX_TEXT_LENGTH = int(os.getenv('MILVUS_MAX_TEXT_LENGTH', '8192'))
     
     # Elasticsearch
     ELASTICSEARCH_HOST = os.getenv('ELASTICSEARCH_HOST', 'http://localhost:9200')

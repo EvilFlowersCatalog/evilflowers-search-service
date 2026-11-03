@@ -15,8 +15,12 @@ class MilvusClient:
         self._setup_collection()
 
     def _connect(self):
-        logger.info(f"Connecting to Milvus at {Config.MILVUS_HOST}:{Config.MILVUS_PORT}")
-        connections.connect(alias="default", host=Config.MILVUS_HOST, port=Config.MILVUS_PORT)
+        if Config.MILVUS_HOST:
+            logger.info(f"Connecting to Milvus at {Config.MILVUS_HOST}:{Config.MILVUS_PORT}")
+            connections.connect(alias="default", host=Config.MILVUS_HOST, port=Config.MILVUS_PORT)
+        else:
+            logger.info(f"Opening Milvus Lite at {Config.MILVUS_LITE_DB}")
+            connections.connect(alias="default", uri=Config.MILVUS_LITE_DB)
         logger.info("Connected to Milvus")
 
     def _setup_collection(self):
